@@ -1,0 +1,193 @@
+document.addEventListener('DOMContentLoaded', () => {
+  // Sticky header state
+  const header = document.getElementById('site-header');
+  const toggleHeaderScroll = () => {
+    if (window.scrollY > 24) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  };
+  toggleHeaderScroll();
+  window.addEventListener('scroll', toggleHeaderScroll, { passive: true });
+
+  // Mobile navigation toggle
+  const mobileToggle = document.getElementById('mobile-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  if (mobileToggle && mobileNav) {
+    mobileToggle.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      mobileToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Active navigation highlight on scroll
+  const navLinks = document.querySelectorAll('.main-nav .nav-link');
+  const sections = document.querySelectorAll('main section[id]');
+  const updateActiveNav = () => {
+    let current = 'home';
+    sections.forEach((section) => {
+      if (section.offsetParent === null) return;
+      const top = section.offsetTop - 130;
+      if (window.scrollY >= top) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach((link) => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+    });
+  };
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+  // Pricing Monthly / Yearly toggle
+  const billingBtns = document.querySelectorAll('.billing-btn');
+  const priceBlocks = document.querySelectorAll('.plan-price');
+  billingBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.billing;
+      billingBtns.forEach((b) => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-selected', String(b === btn));
+      });
+      priceBlocks.forEach((priceEl) => {
+        const amountEl = priceEl.querySelector('.amount');
+        const periodEl = priceEl.querySelector('.period');
+        if (mode === 'yearly') {
+          amountEl.textContent = priceEl.dataset.yearly;
+          periodEl.textContent = '/mo (billed yearly)';
+        } else {
+          amountEl.textContent = priceEl.dataset.monthly;
+          periodEl.textContent = '/mo';
+        }
+      });
+    });
+  });
+
+  // Testimonial carousel
+  const testimonials = [
+    {
+      quote:
+        '“Working with Varag IT Solutions transformed our digital footprint from day one. Their attention to layout detail, speed optimization, and strategic clarity doubled our inbound qualified leads within two months.”',
+      name: 'Robert M. Smith',
+      role: 'Marketing Director',
+      avatar: 'assets/images/team-1.jpg',
+    },
+    {
+      quote:
+        '“The Varag IT Solutions team delivered our new platform ahead of schedule with razor-sharp UI consistency and measurable conversion lifts across every landing funnel.”',
+      name: 'Elena Vance',
+      role: 'VP of Product, Northstar',
+      avatar: 'assets/images/team-2.jpg',
+    },
+    {
+      quote:
+        '“From brand architecture to interactive engineering, their craft stands out immediately. Our bounce rate dropped 34% in the first week after launch.”',
+      name: 'Marcus Reed',
+      role: 'Founder, Flux Labs',
+      avatar: 'assets/images/team-3.jpg',
+    },
+  ];
+  let tIdx = 0;
+  const quoteEl = document.getElementById('testimonial-quote');
+  const nameEl = document.getElementById('testimonial-name');
+  const roleEl = document.getElementById('testimonial-role');
+  const avatarEl = document.getElementById('testimonial-avatar');
+
+  const renderTestimonial = (index) => {
+    const item = testimonials[index];
+    quoteEl.textContent = item.quote;
+    nameEl.textContent = item.name;
+    roleEl.textContent = item.role;
+    avatarEl.src = item.avatar;
+  };
+
+  document.getElementById('t-prev')?.addEventListener('click', () => {
+    tIdx = (tIdx - 1 + testimonials.length) % testimonials.length;
+    renderTestimonial(tIdx);
+  });
+
+  document.getElementById('t-next')?.addEventListener('click', () => {
+    tIdx = (tIdx + 1) % testimonials.length;
+    renderTestimonial(tIdx);
+  });
+
+  // Video modal
+  const videoModal = document.getElementById('video-modal');
+  const openVideoBtn = document.getElementById('open-video-modal');
+  const closeVideoBtn = document.getElementById('close-video-modal');
+
+  const closeModal = (modal) => {
+    modal?.classList.remove('open');
+    modal?.setAttribute('aria-hidden', 'true');
+  };
+
+  openVideoBtn?.addEventListener('click', () => {
+    videoModal.classList.add('open');
+    videoModal.setAttribute('aria-hidden', 'false');
+  });
+
+  closeVideoBtn?.addEventListener('click', () => closeModal(videoModal));
+  videoModal?.addEventListener('click', (e) => {
+    if (e.target === videoModal) closeModal(videoModal);
+  });
+
+  // Gallery Lightbox
+  const lightboxModal = document.getElementById('lightbox-modal');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const closeLightboxBtn = document.getElementById('close-lightbox');
+
+  document.querySelectorAll('.gallery-item').forEach((item) => {
+    item.addEventListener('click', () => {
+      lightboxImg.src = item.dataset.full;
+      lightboxImg.alt = item.dataset.caption || 'Gallery preview';
+      lightboxCaption.textContent = item.dataset.caption || '';
+      lightboxModal.classList.add('open');
+      lightboxModal.setAttribute('aria-hidden', 'false');
+    });
+  });
+
+  closeLightboxBtn?.addEventListener('click', () => closeModal(lightboxModal));
+  lightboxModal?.addEventListener('click', (e) => {
+    if (e.target === lightboxModal) closeModal(lightboxModal);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeModal(videoModal);
+      closeModal(lightboxModal);
+    }
+  });
+
+  // Contact form feedback
+  const contactForm = document.getElementById('contact-form');
+  const formStatus = document.getElementById('form-status');
+  contactForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = contactForm.elements.name.value.trim();
+    formStatus.textContent = `Thanks, ${name || 'there'}! Your inquiry has been received.`;
+    contactForm.reset();
+  });
+
+  // Newsletter feedback
+  const newsletterForm = document.getElementById('newsletter-form');
+  newsletterForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = newsletterForm.querySelector('input');
+    if (input) {
+      input.value = '';
+      input.placeholder = 'Subscribed ✓';
+    }
+  });
+
+  // Back to top button
+  document.getElementById('back-to-top')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});

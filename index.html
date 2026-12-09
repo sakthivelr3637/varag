@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Varag IT Solutions — Digital Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Varag IT Solutions Home">
+        <img src="assets/images/varag-logo.jpg" alt="Varag IT Solutions" class="brand-logo" />
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#portfolio" class="nav-link">Portfolio</a>
+        <a href="#blog" class="nav-link section-hidden" hidden aria-hidden="true">Blog</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn-outline-pill">Let's Talk</a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="#home" class="mobile-link">Home</a>
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#services" class="mobile-link">Services</a>
+      <a href="#portfolio" class="mobile-link">Portfolio</a>
+      <a href="#blog" class="mobile-link section-hidden" hidden aria-hidden="true">Blog</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+      <a href="#contact" class="btn-primary-pill mobile-cta">Let's Talk</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-container">
+        <div class="hero-stage">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              <span class="hero-line-1">
+                INNOVATIVE <span class="hero-highlight">DIGITAL</span>
+              </span>
+              <span class="hero-line-2">
+                <svg class="hero-arrow" viewBox="0 0 110 24" fill="none" aria-hidden="true">
+                  <line x1="2" y1="12" x2="104" y2="12" stroke="#E31818" stroke-width="2.5" stroke-linecap="round"/>
+                  <polyline points="94,4 106,12 94,20" stroke="#E31818" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </svg>
+                <span>SOLUTION</span>
+              </span>
+            </h1>
+
+            <div class="hero-left-bottom">
+              <div class="hero-small-card">
+                <img src="assets/images/hero-small.jpg" alt="Designer working at desk" />
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <div class="hero-main-frame">
+              <img src="assets/images/hero-main.jpg" alt="Digital agency team collaborating around laptops" />
+            </div>
+            <a href="#about" class="hero-scroll-stamp" aria-label="Scroll to About section">
+              <svg viewBox="0 0 100 100" class="stamp-ring">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#0044B8" stroke-width="2.5" stroke-dasharray="16 10" stroke-linecap="round"/>
+                <circle cx="50" cy="50" r="24" fill="rgba(0, 68, 184, 0.08)" stroke="rgba(0, 68, 184, 0.35)" stroke-width="1"/>
+              </svg>
+              <span class="stamp-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 5V19M12 19L6 13M12 19L18 13" stroke="#E31818" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Value Proposition Section -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="section-head-centered">
+          <span class="eyebrow-dash" aria-hidden="true"></span>
+          <h2 class="section-title">Illuminate Your Online Potential<br />Elevate Digital Game</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-photo-wrap">
+            <img src="assets/images/about-team.jpg" alt="Creative studio collaboration" />
+          </div>
+
+          <div class="about-copy">
+            <h3 class="about-subtitle">People Who Shine</h3>
+            <p class="about-text">
+              We craft digital ecosystems where bold visual design meets conversion-focused engineering. From launch-ready brand identities to scalable web experiences, our team partners with forward-thinking companies to turn ideas into measurable growth.
+            </p>
+            <div class="about-author">
+              <img src="assets/images/team-2.jpg" alt="Daniel Carter" class="author-avatar" />
+              <div>
+                <div class="author-name">Daniel Carter</div>
+                <div class="author-role">Founder &amp; Creative Lead</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-stat-card">
+            <div class="corner-accents" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="stat-icon">
+              <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+                <path d="M25.5 7.5C29.5 7.5 34.5 9.5 34.5 9.5C34.5 9.5 36.5 14.5 36.5 18.5C36.5 23.5 32.5 28.5 27.5 31.5L21 25L10.5 14.5C13.5 9.5 18.5 7.5 25.5 7.5Z" stroke="#0044B8" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="26.5" cy="15.5" r="2.5" stroke="#E31818" stroke-width="2"/>
+                <path d="M14.5 24.5L9.5 29.5M17.5 27.5L12.5 32.5M10.5 20.5L6.5 24.5" stroke="#E31818" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="stat-number">250+</div>
+            <div class="stat-divider"></div>
+            <p class="stat-desc">Digital launches delivered with measurable impact for global startups and agencies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lime Marquee Strip -->
+    <div class="marquee-banner" aria-label="Agency Highlights">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item"><span class="sparkle">✦</span> Presence Solutions</span>
+          <span class="marquee-item"><span class="sparkle">✦</span> Brilliance Studio</span>
+          <span class="marquee-item"><span class="sparkle">✦</span> Digital Success</span>
+          <span class="marquee-item"><span class="sparkle">✦</span> Presence Solutions</span>
+          <span class="marquee-item"><span class="sparkle">✦</span> Brilliance Studio</span>
+          <span class="marquee-item"><span class="sparkle">✦</span> Digital Success</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item"><span class="sparkle">✦</span> Presence Solutions</span>
+          <span class="marquee-item"><span class="sparkle">✦</span> Brilliance Studio</span>
+          <span class="marquee-item"><span class="sparkle">✦</span> Digital Success</span>
+          <span class="marquee-item"><span class="sparkle">✦</span> Presence Solutions</span>
+          <span class="marquee-item"><span class="sparkle">✦</span> Brilliance Studio</span>
+          <span class="marquee-item"><span class="sparkle">✦</span> Digital Success</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Our Services Section -->
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="section-head-split">
+          <h2 class="section-title">Our Services</h2>
+          <p class="section-split-desc">
+            Tailored digital capabilities engineered to elevate your brand presence, sharpen user journeys, and accelerate conversion.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card service-card-highlight">
+            <div class="service-icon">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <rect x="4" y="5" width="24" height="17" rx="2.5" stroke="#0044B8" stroke-width="2"/>
+                <path d="M11 27H21M16 22V27" stroke="#0044B8" stroke-width="2" stroke-linecap="round"/>
+                <path d="M10 12L13 15L10 18M15 18H21" stroke="#E31818" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="service-title">Web Design &amp;<br />Development</h3>
+          </article>
+
+          <article class="service-card service-card-highlight">
+            <div class="service-icon">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <path d="M5 14V18C5 19.1 5.9 20 7 20H10L18 25V7L10 12H7C5.9 12 5 12.9 5 14Z" stroke="#0044B8" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M22 11.5C23.5 13 24.5 14.5 24.5 16C24.5 17.5 23.5 19 22 20.5M25.5 8.5C28 11 29 13.5 29 16C29 18.5 28 21 25.5 23.5" stroke="#E31818" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="service-title">Digital Marketing</h3>
+          </article>
+
+          <article class="service-card service-card-highlight">
+            <div class="service-icon">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <path d="M16 5L27 11L16 17L5 11L16 5Z" stroke="#0044B8" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M5 16.5L16 22.5L27 16.5" stroke="#E31818" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5 21.5L16 27.5L27 21.5" stroke="#0044B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="service-title">UI/UX Branding</h3>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <path d="M6 24V8C6 6.9 6.9 6 8 6H20L26 12V24C26 25.1 25.1 26 24 26H8C6.9 26 6 25.1 6 24Z" stroke="#0044B8" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M11 16H21M11 20H17M20 6V12H26" stroke="#E31818" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="service-title">Content Strategy</h3>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <circle cx="14.5" cy="14.5" r="8.5" stroke="#0044B8" stroke-width="2"/>
+                <path d="M21 21L27 27" stroke="#0044B8" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M11 15L13.5 17.5L18.5 12" stroke="#E31818" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="service-title">SEO Optimization</h3>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <path d="M6 26V18M12.5 26V12M19 26V15M25.5 26V7" stroke="#0044B8" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M5 10L12 7L18.5 10.5L26 5" stroke="#E31818" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="service-title">Growth Analytics</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Showcase Section (Straddles Services & Features) -->
+    <section class="video-section" aria-label="Agency Showreel">
+      <div class="container">
+        <div class="video-card">
+          <img src="assets/images/video-thumb.jpg" alt="Creative team working on laptops" />
+          <div class="video-overlay"></div>
+          <button class="play-btn" id="open-video-modal" aria-label="Play Agency Showreel">
+            <span class="play-ring"></span>
+            <svg width="20" height="22" viewBox="0 0 20 22" fill="none" aria-hidden="true">
+              <path d="M3 2.5L17.5 11L3 19.5V2.5Z" fill="#FFFFFF"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Noteworthy Feature Section -->
+    <section class="features-section" id="features">
+      <div class="container">
+        <div class="section-head-centered">
+          <h2 class="section-title">Noteworthy Feature</h2>
+        </div>
+
+        <div class="feature-list">
+          <article class="feature-row feature-row-active">
+            <div class="feature-num">01</div>
+            <div class="feature-body">
+              <h3 class="feature-title">Responsive Web Design</h3>
+              <p class="feature-desc">
+                Fluid layouts engineered to adapt effortlessly across desktop monitors, tablets, and mobile screens with zero visual compromise.
+              </p>
+            </div>
+            <a href="#contact" class="pill-arrow-btn pill-arrow-btn-active">
+              <span>Read More</span>
+              <span class="lime-dot-arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="feature-row">
+            <div class="feature-num">02</div>
+            <div class="feature-body">
+              <h3 class="feature-title">Seamless User Interface</h3>
+              <p class="feature-desc">
+                Intuitive navigation patterns, thoughtful micro-interactions, and high-contrast visual hierarchy built to delight every visitor.
+              </p>
+            </div>
+            <a href="#contact" class="pill-arrow-btn">
+              <span>Read More</span>
+              <span class="lime-dot-arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="feature-row">
+            <div class="feature-num">03</div>
+            <div class="feature-body">
+              <h3 class="feature-title">Web Accessibility &amp; Speed</h3>
+              <p class="feature-desc">
+                Semantic markup, clean CSS architecture, and lightning-fast asset loading that maximize search ranking and user retention.
+              </p>
+            </div>
+            <a href="#contact" class="pill-arrow-btn">
+              <span>Read More</span>
+              <span class="lime-dot-arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Gallery Section -->
+    <section class="gallery-section" id="portfolio">
+      <div class="container">
+        <div class="section-head-split gallery-head">
+          <h2 class="section-title">Latest Gallery</h2>
+          <p class="section-split-desc">
+            A snapshot inside our studio floor—where strategy sessions, prototypes, and client launches come together.
+          </p>
+        </div>
+
+        <div class="gallery-bento">
+          <button class="gallery-item gallery-tall" data-full="assets/images/gallery-1.jpg" data-caption="Studio Design Session">
+            <img src="assets/images/gallery-1.jpg" alt="Designer focused at studio workstation" />
+          </button>
+
+          <div class="gallery-center-stack">
+            <button class="gallery-item gallery-stack-card" data-full="assets/images/gallery-2.jpg" data-caption="Collaborative Sprint Review">
+              <img src="assets/images/gallery-2.jpg" alt="Three colleagues reviewing work on laptop" />
+            </button>
+            <button class="gallery-item gallery-stack-card" data-full="assets/images/gallery-3.jpg" data-caption="Client Partnership Launch">
+              <img src="assets/images/gallery-3.jpg" alt="Two partners shaking hands across desk" />
+            </button>
+          </div>
+
+          <button class="gallery-item gallery-tall" data-full="assets/images/gallery-4.jpg" data-caption="Creative Direction Workshop">
+            <img src="assets/images/gallery-4.jpg" alt="Team gathered around bright conference table" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Best Team Section -->
+    <section class="team-section" id="team">
+      <div class="container">
+        <div class="section-head-centered">
+          <h2 class="section-title">Our Best Team</h2>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card">
+            <img src="assets/images/team-1.jpg" alt="Marcus Vance - Creative Director" />
+            <div class="team-overlay">
+              <h3>Marcus Vance</h3>
+              <span>Creative Director</span>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <img src="assets/images/team-2.jpg" alt="Julian Brooks - Head of Engineering" />
+            <div class="team-overlay">
+              <h3>Julian Brooks</h3>
+              <span>Head of Engineering</span>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <img src="assets/images/team-3.jpg" alt="Liam Mercer - Lead Product Designer" />
+            <div class="team-overlay">
+              <h3>Liam Mercer</h3>
+              <span>Lead Product Designer</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Plan Section -->
+    <section class="pricing-section" id="pricing">
+      <div class="container">
+        <div class="pricing-header">
+          <h2 class="section-title">Pricing Plan</h2>
+          <div class="billing-toggle" role="tablist" aria-label="Billing Cycle">
+            <button class="billing-btn active" data-billing="monthly" role="tab" aria-selected="true">Monthly</button>
+            <button class="billing-btn" data-billing="yearly" role="tab" aria-selected="false">Yearly</button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <div class="pricing-left">
+              <div>
+                <div class="plan-name">Starter Plan</div>
+                <div class="plan-price" data-monthly="$299" data-yearly="$239">
+                  <span class="amount">$299</span><span class="period">/mo</span>
+                </div>
+              </div>
+              <div class="plan-illustration">
+                <img src="assets/images/pricing-1.jpg" alt="Starter digital team illustration" />
+              </div>
+            </div>
+
+            <div class="pricing-right">
+              <ul class="plan-features">
+                <li><span class="check-icon">✓</span> Custom Responsive UI</li>
+                <li><span class="check-icon">✓</span> Brand Style Guide</li>
+                <li><span class="check-icon">✓</span> On-Page SEO Setup</li>
+                <li><span class="check-icon">✓</span> Dedicated Support Desk</li>
+              </ul>
+              <a href="#contact" class="pill-arrow-btn pricing-cta">
+                <span>Get Started</span>
+                <span class="lime-dot-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pricing-card">
+            <div class="pricing-left">
+              <div>
+                <div class="plan-name">Standard Plan</div>
+                <div class="plan-price" data-monthly="$499" data-yearly="$399">
+                  <span class="amount">$499</span><span class="period">/mo</span>
+                </div>
+              </div>
+              <div class="plan-illustration">
+                <img src="assets/images/pricing-2.jpg" alt="Growth marketing illustration" />
+              </div>
+            </div>
+
+            <div class="pricing-right">
+              <ul class="plan-features">
+                <li><span class="check-icon">✓</span> Full-Stack Web App</li>
+                <li><span class="check-icon">✓</span> Growth &amp; Ad Campaigns</li>
+                <li><span class="check-icon">✓</span> Speed &amp; Core Web Vitals</li>
+                <li><span class="check-icon">✓</span> 24/7 Priority Strategy</li>
+              </ul>
+              <a href="#contact" class="pill-arrow-btn pricing-cta">
+                <span>Get Started</span>
+                <span class="lime-dot-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Updates Section -->
+    <section class="blog-section section-hidden" id="blog" hidden aria-hidden="true">
+      <div class="container">
+        <div class="section-head-centered">
+          <h2 class="section-title">Recent Updates</h2>
+        </div>
+
+        <article class="blog-featured">
+          <div class="blog-featured-img">
+            <img src="assets/images/blog-1.jpg" alt="Creative strategist at desk" />
+          </div>
+          <div class="blog-featured-body">
+            <div class="blog-meta">
+              <span class="meta-dot"></span>
+              <span>Design Tips &nbsp;•&nbsp; Jan 2025</span>
+            </div>
+            <h3 class="blog-featured-title">Transform Your Digital Identity With High-Impact Minimal Design</h3>
+            <p class="blog-excerpt">
+              Discover how disciplined typography, dark-mode contrast, and focused calls to action dramatically improve user engagement and brand trust.
+            </p>
+            <a href="#contact" class="pill-arrow-btn">
+              <span>Read More</span>
+              <span class="lime-dot-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <div class="blog-subgrid">
+          <article class="blog-mini-card">
+            <div class="blog-mini-img">
+              <img src="assets/images/hero-small.jpg" alt="Developer optimizing web interface" />
+            </div>
+            <div class="blog-mini-body">
+              <div class="blog-meta">
+                <span class="meta-dot"></span>
+                <span>Strategy &nbsp;•&nbsp; Jan 2025</span>
+              </div>
+              <h3 class="blog-mini-title">Scaling Modern Web Interfaces For Speed</h3>
+              <p class="blog-excerpt">Practical steps to keep motion crisp while maintaining instant page loads.</p>
+              <a href="#contact" class="pill-arrow-btn pill-arrow-sm">
+                <span>Read More</span>
+                <span class="lime-dot-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="blog-mini-card">
+            <div class="blog-mini-img">
+              <img src="assets/images/gallery-1.jpg" alt="Agency workspace desk" />
+            </div>
+            <div class="blog-mini-body">
+              <div class="blog-meta">
+                <span class="meta-dot"></span>
+                <span>Branding &nbsp;•&nbsp; Dec 2024</span>
+              </div>
+              <h3 class="blog-mini-title">Building Consistent Design Systems At Scale</h3>
+              <p class="blog-excerpt">Why reusable components and clean visual tokens accelerate product launches.</p>
+              <a href="#contact" class="pill-arrow-btn pill-arrow-sm">
+                <span>Read More</span>
+                <span class="lime-dot-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="testimonial-section section-hidden" aria-label="Client Testimonials" hidden aria-hidden="true">
+      <div class="container">
+        <div class="testimonial-stage">
+          <div class="testimonial-photo">
+            <img src="assets/images/testimonial-photo.jpg" alt="Agency colleagues reviewing project" />
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-top">
+              <div class="quote-mark" aria-hidden="true">
+                <svg width="36" height="28" viewBox="0 0 36 28" fill="none">
+                  <path d="M0 16.5C0 7.5 5.2 2 13.5 0L15.5 3.8C10.5 5.6 8.2 9.2 8 13.5H14.5V28H0V16.5ZM21.5 16.5C21.5 7.5 26.7 2 35 0L37 3.8C32 5.6 29.7 9.2 29.5 13.5H36V28H21.5V16.5Z" fill="#0044B8"/>
+                </svg>
+              </div>
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            </div>
+
+            <blockquote class="testimonial-quote" id="testimonial-quote">
+              “Working with Varag IT Solutions transformed our digital footprint from day one. Their attention to layout detail, speed optimization, and strategic clarity doubled our inbound qualified leads within two months.”
+            </blockquote>
+
+            <div class="testimonial-footer">
+              <div class="testimonial-client">
+                <img src="assets/images/team-1.jpg" alt="Client portrait" id="testimonial-avatar" />
+                <div>
+                  <div class="client-name" id="testimonial-name">Robert M. Smith</div>
+                  <div class="client-role" id="testimonial-role">Marketing Director</div>
+                </div>
+              </div>
+              <div class="testimonial-controls">
+                <button class="t-nav-btn" id="t-prev" aria-label="Previous testimonial">←</button>
+                <button class="t-nav-btn" id="t-next" aria-label="Next testimonial">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <span class="contact-eyebrow">CONTACT US</span>
+            <h2 class="contact-heading">Your IT Partner For<br />Meets Progress</h2>
+
+            <div class="contact-items">
+              <div class="contact-item">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 21C15.5 17.4 19 14.17 19 10.2C19 6.22 15.86 3 12 3C8.13 3 5 6.22 5 10.2C5 14.17 8.5 17.4 12 21Z" stroke="currentColor" stroke-width="1.8"/>
+                    <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  </svg>
+                </span>
+                <div>
+                  <div class="contact-label">Location</div>
+                  <div class="contact-value">4140 Parker Rd, Allentown, New Mexico</div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 4H9L11 9L8.5 10.5C9.57 12.67 11.33 14.43 13.5 15.5L15 13L20 15V19C20 20.1 19.1 21 18 21C10.27 21 3 13.73 3 6C3 4.9 3.9 4 5 4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div>
+                  <div class="contact-label">Phone Number</div>
+                  <div class="contact-value">+1 (239) 555-0108</div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M3 7L12 13L21 7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div>
+                  <div class="contact-label">Email</div>
+                  <div class="contact-value">hello@varagitsolutions.com</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <span class="form-eyebrow">GET IN TOUCH</span>
+            <h3 class="form-heading">Unleashing Digital</h3>
+
+            <form id="contact-form" class="contact-form">
+              <div class="form-row">
+                <input type="text" name="name" placeholder="Your Name" required />
+                <input type="email" name="email" placeholder="Your Email" required />
+              </div>
+
+              <select name="service" required>
+                <option value="" disabled selected>Select Service</option>
+                <option value="web-design">Web Design &amp; Development</option>
+                <option value="marketing">Digital Marketing</option>
+                <option value="branding">UI/UX Branding</option>
+                <option value="seo">SEO Optimization</option>
+              </select>
+
+              <textarea name="message" rows="4" placeholder="Write Message..." required></textarea>
+
+              <button type="submit" class="btn-lime-submit">
+                <span>Send Now</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#home" class="brand" aria-label="Varag IT Solutions Home">
+          <img src="assets/images/varag-logo.jpg" alt="Varag IT Solutions" class="brand-logo footer-brand-logo" />
+        </a>
+
+        <nav class="footer-top-nav" aria-label="Footer Quick Links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <div class="social-row">
+            <a href="#home" aria-label="Facebook" class="social-box">f</a>
+            <a href="#home" aria-label="X Twitter" class="social-box">𝕏</a>
+            <a href="#home" aria-label="LinkedIn" class="social-box">in</a>
+            <a href="#home" aria-label="Instagram" class="social-box">ig</a>
+          </div>
+          <p class="footer-bio">
+            Crafting bold digital experiences and measurable brand growth for ambitious teams worldwide.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#team">Our Team</a></li>
+            <li><a href="#pricing">Pricing Plan</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul class="footer-contact-list">
+            <li>4140 Parker Rd, New Mexico</li>
+            <li>+1 (239) 555-0108</li>
+            <li>hello@varagitsolutions.com</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p class="footer-news-desc">Stay up to date with our latest studio releases and design notes.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" placeholder="Your Email" required />
+            <button type="submit" aria-label="Subscribe">→</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 Varag IT Solutions. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#home">Privacy Policy</a>
+          <a href="#home">Terms of Use</a>
+          <a href="#contact">Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to Top">↑</button>
+
+  <!-- Video Modal -->
+  <div class="modal-backdrop" id="video-modal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-label="Agency Showreel">
+      <button class="modal-close" id="close-video-modal" aria-label="Close modal">✕</button>
+      <div class="modal-video-placeholder">
+        <img src="assets/images/video-thumb.jpg" alt="Showreel Preview" />
+        <div class="showreel-caption">
+          <span class="lime-pill">2025 AGENCY SHOWREEL</span>
+          <h4>Crafting High-Converting Digital Products</h4>
+          <p>Brand Identity • UI/UX Systems • Full-Stack Engineering</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox-modal" aria-hidden="true">
+    <div class="modal-box lightbox-box" role="dialog" aria-modal="true" aria-label="Gallery Image Preview">
+      <button class="modal-close" id="close-lightbox" aria-label="Close preview">✕</button>
+      <img src="" alt="" id="lightbox-img" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
