@@ -165,14 +165,52 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Contact form feedback
+  // Contact form submission via PHP mail handler
   const contactForm = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');
-  contactForm?.addEventListener('submit', (e) => {
+  let formStatusTimer = null;
+
+  const setFormStatus = (text, isError = false) => {
+    if (!formStatus) return;
+    clearTimeout(formStatusTimer);
+    formStatus.textContent = text;
+    formStatus.classList.toggle('is-error', isError);
+    if (text && !isError) {
+      formStatusTimer = setTimeout(() => {
+        formStatus.textContent = '';
+      }, 3000);
+    }
+  };
+
+  contactForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = contactForm.elements.name.value.trim();
-    formStatus.textContent = `Thanks, ${name || 'there'}! Your inquiry has been received.`;
-    contactForm.reset();
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const btnLabel = submitBtn?.querySelector('span');
+    const originalLabel = btnLabel?.textContent || 'Send Now';
+
+    if (submitBtn) submitBtn.disabled = true;
+    if (btnLabel) btnLabel.textContent = 'Sending...';
+    setFormStatus('');
+
+    try {
+      const response = await fetch(contactForm.getAttribute('action') || 'contact.php', {
+        method: 'POST',
+        body: new FormData(contactForm),
+      });
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || !data.ok) {
+        throw new Error(data.message || 'Could not send your message right now. Please try again.');
+      }
+
+      contactForm.reset();
+      setFormStatus(data.message || 'Thanks for contacting us, we will reach you soon.');
+    } catch (err) {
+      setFormStatus(err.message || 'Could not send your message right now. Please email us at info@varag.in.', true);
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+      if (btnLabel) btnLabel.textContent = originalLabel;
+    }
   });
 
   // Newsletter feedback
@@ -185,6 +223,26 @@ document.addEventListener('DOMContentLoaded', () => {
       input.placeholder = 'Subscribed ✓';
     }
   });
+
+  // Team Owl Carousel
+  if (window.jQuery && window.jQuery.fn.owlCarousel) {
+    window.jQuery('#team-carousel').owlCarousel({
+      loop: true,
+      margin: 22,
+      nav: true,
+      dots: true,
+      autoplay: true,
+      autoplayTimeout: 3200,
+      autoplayHoverPause: true,
+      smartSpeed: 650,
+      navText: ['<span aria-hidden="true">←</span>', '<span aria-hidden="true">→</span>'],
+      responsive: {
+        0: { items: 1 },
+        640: { items: 2 },
+        992: { items: 3 },
+      },
+    });
+  }
 
   // Back to top button
   document.getElementById('back-to-top')?.addEventListener('click', () => {
