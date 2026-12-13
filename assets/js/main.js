@@ -184,6 +184,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   contactForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (window.location.protocol === 'file:') {
+      setFormStatus('Please open this page from https://varag.in/ or a local server (not file://) to send messages.', true);
+      return;
+    }
+
+    const honey = contactForm.elements._honey?.value?.trim();
+    if (honey) {
+      contactForm.reset();
+      setFormStatus('Thanks for contacting us, we will reach you soon.');
+      return;
+    }
+
     const submitBtn = contactForm.querySelector('button[type="submit"]');
     const btnLabel = submitBtn?.querySelector('span');
     const originalLabel = btnLabel?.textContent || 'Send Now';
@@ -192,17 +204,38 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btnLabel) btnLabel.textContent = 'Sending...';
     setFormStatus('');
 
+    const payload = {
+      name: contactForm.elements.name.value.trim(),
+      email: contactForm.elements.email.value.trim(),
+      service: contactForm.elements.service.value,
+      message: contactForm.elements.message.value.trim(),
+      _subject: 'New Contact Inquiry — Varag.in',
+      _template: 'table',
+    };
+
     try {
       const response = await fetch('https://formsubmit.co/ajax/info@varag.in', {
         method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new FormData(contactForm),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
       });
-      const data = await response.json().catch(() => ({}));
+      const rawText = await response.text();
+      let data = {};
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        console.error('FormSubmit non-JSON response:', response.status, rawText);
+      }
       const isSuccess = response.ok && (data.success === true || data.success === 'true');
 
       if (!isSuccess) {
-        throw new Error(data.message || 'Could not send your message right now. Please try again.');
+        console.error('FormSubmit error:', response.status, data);
+        throw new Error(
+          data.message || `Submission failed (HTTP ${response.status}). Check info@varag.in for a FormSubmit activation email or try again.`
+        );
       }
 
       contactForm.reset();
