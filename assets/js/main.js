@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Contact form submission via PHP mail handler
+  // Contact form submission via FormSubmit (GitHub Pages compatible)
   const contactForm = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');
   let formStatusTimer = null;
@@ -193,18 +193,20 @@ document.addEventListener('DOMContentLoaded', () => {
     setFormStatus('');
 
     try {
-      const response = await fetch(contactForm.getAttribute('action') || 'contact.php', {
+      const response = await fetch('https://formsubmit.co/ajax/info@varag.in', {
         method: 'POST',
+        headers: { Accept: 'application/json' },
         body: new FormData(contactForm),
       });
       const data = await response.json().catch(() => ({}));
+      const isSuccess = response.ok && (data.success === true || data.success === 'true');
 
-      if (!response.ok || !data.ok) {
+      if (!isSuccess) {
         throw new Error(data.message || 'Could not send your message right now. Please try again.');
       }
 
       contactForm.reset();
-      setFormStatus(data.message || 'Thanks for contacting us, we will reach you soon.');
+      setFormStatus('Thanks for contacting us, we will reach you soon.');
     } catch (err) {
       setFormStatus(err.message || 'Could not send your message right now. Please email us at info@varag.in.', true);
     } finally {
