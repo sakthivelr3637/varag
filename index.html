@@ -11,7 +11,8 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" />
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 
@@ -674,17 +675,15 @@
             <span class="form-eyebrow">GET IN TOUCH</span>
             <h3 class="form-heading">Unleashing Digital</h3>
 
-            <form id="contact-form" class="contact-form" action="https://formsubmit.co/info@varag.in" method="POST">
-              <input type="hidden" name="_subject" value="New Contact Inquiry — Varag.in" />
-              <input type="hidden" name="_template" value="table" />
-              <input type="text" name="_honey" class="section-hidden" hidden aria-hidden="true" tabindex="-1"
-                autocomplete="off" />
+            <form id="contact-form" class="contact-form"
+              action="https://docs.google.com/forms/d/e/1FAIpQLSfDOBZNy2BMUl0A7zI5Oe1mlMvPc58oefH4XLWw1ibhhvYpqw/formResponse"
+              method="POST" autocomplete="off" target="hidden_iframe" onsubmit="return handleFormSubmit();">
               <div class="form-row">
-                <input type="text" name="name" placeholder="Your Name" required />
-                <input type="email" name="email" placeholder="Your Email" required />
+                <input type="text" id="name" name="entry.552004425" placeholder="Your Name" required />
+                <input type="email" id="email" name="entry.1246103032" placeholder="Your Email" required />
               </div>
 
-              <select name="service" required>
+              <select id="service" name="entry.442788974" required>
                 <option value="" disabled selected>Select Service</option>
                 <option value="Web Design &amp; Development">Web Design &amp; Development</option>
                 <option value="Digital Marketing">Digital Marketing</option>
@@ -694,7 +693,8 @@
                 <option value="Content Writing">Content Writing</option>
               </select>
 
-              <textarea name="message" rows="4" placeholder="Write Message..." required></textarea>
+              <textarea id="message" name="entry.1343259111" rows="4" placeholder="Write Message..."
+                required></textarea>
 
               <button type="submit" class="btn-lime-submit">
                 <span>Send Now</span>
@@ -702,6 +702,7 @@
               </button>
               <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
             </form>
+            <iframe name="hidden_iframe" style="display:none;" onload="if (submitted) showSuccessMessage();"></iframe>
           </div>
         </div>
       </div>
@@ -819,7 +820,170 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
-  <script src="assets/js/main.js?v=2"></script>
+  <script src="assets/js/main.js?v=3"></script>
+  <script>
+    let submitted = false;
+    let statusTimer = null;
+
+    function getContactElements() {
+      const form = document.getElementById('contact-form');
+      return {
+        form,
+        nameInput: form?.querySelector('#name, [name="name"], input[type="text"]') || null,
+        emailInput: form?.querySelector('#email, [name="email"], input[type="email"]') || null,
+        serviceInput: form?.querySelector('#service, [name="service"], select') || null,
+        messageInput: form?.querySelector('#message, [name="message"], textarea') || null,
+        status: document.getElementById('form-status') || document.getElementById('statusMessage')
+      };
+    }
+
+    function setFormStatus(message, isError = false) {
+      const { status } = getContactElements();
+      if (!status) return;
+      clearTimeout(statusTimer);
+      status.textContent = message;
+      status.classList.toggle('is-error', isError);
+      status.classList.toggle('text-success', !isError && Boolean(message));
+      status.classList.toggle('form-submitted', !isError && Boolean(message));
+    }
+
+    function setFieldError(errorId, message) {
+      const errorEl = document.getElementById(errorId);
+      if (errorEl) {
+        errorEl.textContent = message;
+        return true;
+      }
+      return false;
+    }
+
+    function validateName(event) {
+      const { nameInput } = getContactElements();
+      if (!nameInput) return true;
+
+      const sanitized = nameInput.value.replace(/[^a-zA-Z\s]/g, '');
+      if (sanitized !== nameInput.value) {
+        nameInput.value = sanitized;
+        const msg = 'Please enter only letters and spaces.';
+        if (!setFieldError('nameError', msg)) setFormStatus(msg, true);
+        return false;
+      }
+
+      const trimmed = nameInput.value.trim();
+      let msg = '';
+      if (!trimmed) {
+        msg = 'Name is required.';
+      } else if (trimmed.length < 3) {
+        msg = 'Name must be at least 3 characters long.';
+      } else if (trimmed.length > 50) {
+        msg = 'Name must not exceed 50 characters.';
+      }
+
+      if (!setFieldError('nameError', msg) && event) {
+        setFormStatus(msg, Boolean(msg));
+      }
+      return !msg;
+    }
+
+    function validateEmail(event) {
+      const { emailInput } = getContactElements();
+      if (!emailInput) return true;
+
+      const trimmed = emailInput.value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
+      let msg = '';
+      if (!trimmed) {
+        msg = 'Email is required.';
+      } else if (!emailRegex.test(trimmed)) {
+        msg = 'Please enter a valid email address.';
+      }
+
+      if (!setFieldError('emailError', msg) && event) {
+        setFormStatus(msg, Boolean(msg));
+      }
+      return !msg;
+    }
+
+    function validateService(event) {
+      const { serviceInput } = getContactElements();
+      if (!serviceInput) return true;
+
+      const msg = serviceInput.value.trim() ? '' : 'Please select a service.';
+      if (!setFieldError('serviceError', msg) && event) {
+        setFormStatus(msg, Boolean(msg));
+      }
+      return !msg;
+    }
+
+    function validateMessage(event) {
+      const { messageInput } = getContactElements();
+      if (!messageInput) return true;
+
+      const trimmed = messageInput.value.trim();
+      let msg = '';
+      if (!trimmed) {
+        msg = 'Message is required.';
+      } else if (trimmed.length < 5) {
+        msg = 'Message must be at least 5 characters long.';
+      } else if (trimmed.length > 500) {
+        msg = 'Message must not exceed 500 characters.';
+      }
+
+      if (!setFieldError('messageError', msg) && event) {
+        setFormStatus(msg, Boolean(msg));
+      }
+      return !msg;
+    }
+
+    function handleFormSubmit() {
+      setFormStatus('');
+      const checks = [
+        { valid: validateName(), errorId: 'nameError', fallback: 'Please enter a valid name (letters only, min 3 characters).' },
+        { valid: validateEmail(), errorId: 'emailError', fallback: 'Please enter a valid email address.' },
+        { valid: validateService(), errorId: 'serviceError', fallback: 'Please select a service.' },
+        { valid: validateMessage(), errorId: 'messageError', fallback: 'Please enter a message (min 5 characters).' }
+      ];
+
+      const firstInvalid = checks.find((check) => !check.valid);
+      if (firstInvalid) {
+        if (!document.getElementById(firstInvalid.errorId)) {
+          setFormStatus(firstInvalid.fallback, true);
+        }
+        return false;
+      }
+
+      submitted = true;
+      return true;
+    }
+
+    function showSuccessMessage() {
+      const { form } = getContactElements();
+      submitted = false;
+      form?.reset();
+      setFormStatus('Form submitted successfully!', false);
+
+      statusTimer = setTimeout(() => {
+        setFormStatus('', false);
+      }, 4000);
+    }
+
+    (function initContactForm() {
+      const { form, nameInput, emailInput, serviceInput, messageInput } = getContactElements();
+      if (!form) return;
+
+      nameInput?.addEventListener('input', validateName);
+      emailInput?.addEventListener('input', validateEmail);
+      serviceInput?.addEventListener('change', validateService);
+      messageInput?.addEventListener('input', validateMessage);
+
+      if (!form.hasAttribute('onsubmit')) {
+        form.addEventListener('submit', function (event) {
+          if (!handleFormSubmit()) {
+            event.preventDefault();
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 
 </html>
